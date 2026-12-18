@@ -62,6 +62,13 @@ After installing the OS, I took a "Clean install" snapshot of DC01. It is a safe
 
 
 
+
+
+
+
+
+
+
 ## Phase 2: DC01 Base Configuration
 
 **Goal:** Name the server, secure the admin account and set up the network adapters before installing any roles.
