@@ -1,6 +1,6 @@
 [← Back to project overview](../README.md)
 
-# Phase 1: Host and VM Foundation
+# Phase 1: Host and Virtual Machine Foundation
 
 **Goal:** Build the virtual networks and create every VM before installing any roles.
 
@@ -54,6 +54,20 @@ After installing the OS, I took a "Clean install" snapshot of DC01. It is a safe
 
 ![Snapshot Manager DC01](P1-S06-snapshot-manager-dc01.png)
 
+---
+
+## Problems and Fixes
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The lab guide's addresses did not match my VMware network | The guide assumed VMnet8 was 192.168.80.0/24, but my actual NAT network is 192.168.50.0/24 | Checked the real range in the Virtual Network Editor and used 192.168.50.x for every address and for the DNS forwarder |
+| Windows 11 setup could say the PC cannot run Windows 11 | The virtual machine had no virtual TPM | Added a virtual TPM, which needs VMware's encryption option |
+
+Keep only the rows that really happened to you. The first row is confirmed from your notes. The second is a common issue, so delete it if you did not hit it.
+
+**Result:** Two virtual networks and four virtual machines are ready for Phase 2.
+
+[Next: Phase 2 →](../Phase-2-Server-Configuration/README.md)
 **Result:** Two virtual networks and four VMs are ready for Phase 2.
 
 [Next: Phase 2 →](../Phase-2-Server-Configuration/README.md)
