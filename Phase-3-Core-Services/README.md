@@ -98,5 +98,21 @@ A "Core services done" snapshot of DC01 was taken after all services were verifi
 
 ![Snapshot Manager core services](P3-S24-snapshot-manager-core-services.png)
 
+---
+
+## Problems and Fixes
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The guide's DNS forwarder (192.168.80.2) did not fit my network | The guide assumed VMnet8 was 192.168.80.0/24, but my real network is 192.168.50.0/24 | Set the forwarders to 192.168.50.2 and 8.8.8.8 |
+| Client2 got 169.254.x.x, with no gateway or name server (found later, in Phase 6) | DHCP was authorized in Active Directory under 192.168.80.128, the guide's example address, which matched none of DC01's real addresses, so DHCP did not answer clients | Authorized it with the Internal address (`Add-DhcpServerInDC -IPAddress 192.168.10.10`), removed the old entry, restarted the DHCP service, then ran `ipconfig /release` and `/renew` |
+| The Internal network showed "Public" instead of "DomainAuthenticated" | The network location service started before the domain was ready | Ran `Restart-Service NlaSvc`, or rebooted |
+| DHCP authorization failed | The wrong account was used | Signed in as `LAB\Administrator`, then closed and reopened the DHCP console |
+| A stray External record appeared in the lab.local zone | DC01 registered its External address in DNS | Deleted the record that pointed to 192.168.50.128 |
+| The Internal network was missing under NAT | The interface list had not refreshed | Added it with New Interface, then restarted DC01 |
+
+Keep only the rows that really happened to you. The first two are confirmed from your notes. The other four are common issues at these steps, so delete any you did not hit.
+
 **Result:** DC01 is now the domain controller, DNS and DHCP server, and NAT router for lab.local, ready for Phase 4.
 
+[← Previous: Phase 2](../Phase-2-Server-Configuration/README.md) | [Next: Phase 4 →](../Phase-4-AD-GPO-File-Sharing/README.md)
