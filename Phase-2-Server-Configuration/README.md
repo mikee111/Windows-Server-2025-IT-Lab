@@ -70,6 +70,18 @@ A "Pre-roles" snapshot of DC01 was taken. It is a restore point before installin
 
 ![Snapshot Manager pre-roles](P2-S12-snapshot-manager-pre-roles.png)
 
+---
+
+## Problems and Fixes
+
+| Problem | Cause | Fix |
+|---|---|---|
+| The guide's External address (192.168.80.128) did not fit my network | The guide assumed VMnet8 was 192.168.80.0/24, but my real network is 192.168.50.0/24 | Set External to 192.168.50.128 with gateway and DNS 192.168.50.2 |
+| Hard to tell which adapter was External and which was Internal | Windows gives both adapters similar default names | Matched each adapter to its VMware network by MAC address, then renamed them |
+| `nslookup google.com` could fail before adding roles | The External DNS setting or the VMware network was wrong | Corrected the External settings and the VMware network before moving on |
+
+Keep only the rows that really happened to you. The first two are confirmed from your notes. The third is a common issue, so delete it if you did not hit it.
+
 **Result:** DC01 is named, secured and has working static IPs on both networks, ready for Phase 3.
 
-[← Previous: Phase 1](../Phase-1-VMware-Setup/README.md)
+[← Previous: Phase 1](../Phase-1-VMware-Setup/README.md) | [Next: Phase 3 →](../Phase-3-Core-Services/README.md)
